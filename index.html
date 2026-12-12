@@ -14,7 +14,57 @@ section{padding:28px 0 58px}.section-title{margin-bottom:18px}.section-title h2{
 .result{margin-top:16px;border-width:2px}.result.high{border-color:var(--red);background:linear-gradient(145deg,#391d2a,#171d2a)}.result.medium{border-color:var(--gold);background:linear-gradient(145deg,#3b3220,#17212b)}.result.low{border-color:var(--green);background:linear-gradient(145deg,#123b31,#102536)}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.result h3{margin:4px 0;font-size:23px}.badge{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:900}.badge.high{background:#6b2634;color:#ffd5da}.badge.medium{background:#66501d;color:#ffebaf}.badge.low{background:#15563e;color:#b8ffe0}.badge.ai{background:#183c63;color:#b7dcff}.scoreline{display:flex;align-items:center;justify-content:space-between;margin:12px 0 5px;font-size:13px}.score{font-size:26px;font-weight:900}.bar{height:10px;background:#263b47;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;width:0;transition:width .3s;background:var(--gold)}.summary{font-size:14px;color:#e1ebed}.result ul{font-size:13px;padding-inline-start:22px}.result li{margin:5px 0}.advice{margin-top:14px;padding:12px;border-radius:10px;background:#071722aa;border:1px solid #ffffff20;font-size:13px}.notice{border-top:1px solid #ffffff25;padding-top:10px;color:var(--muted);font-size:10px}.source{font-size:11px;color:var(--blue);font-weight:700}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#102334;border:1px solid var(--line);border-radius:12px;padding:17px}.step b{color:var(--green);font:800 12px Arial}.step h3{font-size:15px}.step p{font-size:12px}footer{border-top:1px solid #ffffff18;padding:22px 0;color:var(--muted);font-size:11px}
 .welcome{position:fixed;inset:0;z-index:20;background:#020910ed;display:grid;place-items:center;padding:18px}.welcome-card{width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#142f3c,#0b1b28);border:1px solid #39d6a066;border-radius:20px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 90px #0009}.welcome-logo{color:var(--green);font-size:13px;font-weight:900;letter-spacing:3px}.welcome-card h1{font-size:clamp(28px,6vw,42px);margin:7px 0}.welcome-card h1 span{color:var(--green)}.welcome-card p{font-size:14px}.welcome-points{display:grid;gap:10px;margin:18px 0}.welcome-point{padding:10px 12px;border:1px solid #ffffff1b;border-radius:10px;background:#07172288;font-size:13px}.welcome-point b{color:var(--gold)}.welcome-actions{display:flex;gap:10px;flex-wrap:wrap}.welcome-actions button{border:0;border-radius:10px;padding:12px 18px;font-weight:900}.start{background:var(--green);color:#062017}.skip{background:#263b47;color:var(--text)}.hidden{display:none!important}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding:42px 0 25px}.orb{width:165px}.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.panel,.side,.result{padding:15px}.hero h1{font-size:42px}.result-head{align-items:flex-start;flex-direction:column}}
-</style></head>
+.report-actions {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.report-btn {
+  background: #087f5b;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #result,
+  #result * {
+    visibility: visible;
+  }
+
+  #result {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+  }
+
+.report-actions {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.report-btn {
+  background: #087f5b;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}  .report-actions {
+    display: none !important;
+  }
+}</style></head>
 <body>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
  <div class="welcome-card">
@@ -36,7 +86,11 @@ section{padding:28px 0 58px}.section-title{margin-bottom:18px}.section-title h2{
 <div class="hero"><div><div class="tag" data-ar="منصة الأمن والسلامة الرقمية الذكية" data-en="INTELLIGENT DIGITAL SAFETY PLATFORM">منصة الأمن والسلامة الرقمية الذكية</div><h1 data-ar="ارصد التهديد،<br><span>قبل أن يصل إليك.</span>" data-en="Detect the threat,<br><span>before it reaches you.</span>">ارصد التهديد،<br><span>قبل أن يصل إليك.</span></h1><p data-ar="حلّل الرسائل والروابط المشبوهة، وافهم مؤشرات الخطر بخطوات واضحة تساعدك على اتخاذ قرار رقمي أكثر أماناً." data-en="Inspect suspicious messages and links, understand warning signs, and make safer digital decisions.">حلّل الرسائل والروابط المشبوهة، وافهم مؤشرات الخطر بخطوات واضحة تساعدك على اتخاذ قرار رقمي أكثر أماناً.</p><p class="fine" data-ar="يدعم رصد التحليل عبر خادم الذكاء الاصطناعي، مع فحص محلي احتياطي عند تعذر الاتصال." data-en="RASD uses an AI service with a local fallback when the service is unavailable.">يدعم رصد التحليل عبر خادم الذكاء الاصطناعي، مع فحص محلي احتياطي عند تعذر الاتصال.</p></div><div class="orb" aria-hidden="true"><b>✓</b></div></div>
 <section id="scanner"><div class="section-title"><div class="tag" data-ar="الفحص الذكي" data-en="SMART SCAN">الفحص الذكي</div><h2 data-ar="ماذا تريد أن تفحص؟" data-en="What would you like to scan?">ماذا تريد أن تفحص؟</h2><p data-ar="اختر نوع الفحص ثم أدخل الرابط أو نص الرسالة." data-en="Choose a scan type, then enter a URL or message.">اختر نوع الفحص ثم أدخل الرابط أو نص الرسالة.</p></div>
 <div class="layout"><div><div class="panel"><div class="tabs"><button class="tab active" id="urlTab" type="button">فحص رابط</button><button class="tab" id="msgTab" type="button">فحص رسالة</button></div><label id="inputLabel" for="input">الصق الرابط المراد فحصه</label><textarea id="input" maxlength="10000" placeholder="https://example.com" spellcheck="false"></textarea><div class="meta"><span id="hint">لا تفتح الرابط أثناء الفحص.</span><span id="count">0</span></div><button class="scan" id="scan" type="button">حلّل الآن　↗</button><p class="fine" data-ar="لا تُدخل كلمات مرور أو رموز تحقق أو بيانات شخصية حساسة." data-en="Do not enter passwords, verification codes, or sensitive personal data.">لا تُدخل كلمات مرور أو رموز تحقق أو بيانات شخصية حساسة.</p></div>
-<div class="result hidden" id="result" aria-live="polite"><div class="result-head"><div><div class="tag" data-ar="نتيجة التحليل" data-en="ANALYSIS RESULT">نتيجة التحليل</div><h3 id="resultTitle">اكتمل الفحص</h3></div><span class="badge" id="badge">غير معروف</span></div><div class="scoreline"><span data-ar="مؤشر الخطورة" data-en="Risk score">مؤشر الخطورة</span><span class="score" id="score">—</span></div><div class="bar"><span id="meter"></span></div><p class="summary" id="summary"></p><h4 data-ar="المؤشرات المكتشفة" data-en="Detected indicators">المؤشرات المكتشفة</h4><ul id="findings"></ul><div class="advice"><b data-ar="التوصية:" data-en="Recommendation:">التوصية:</b> <span id="advice"></span></div><p class="source" id="sourceLabel"></p><p class="notice" data-ar="النتيجة تقديرية وتوعوية وليست حكماً أمنياً نهائياً. حتى إن لم تظهر مؤشرات خطر، تحقق من المصدر الرسمي." data-en="This is an educational estimate, not a definitive security verdict. Verify through the official source even when no warning signs appear.">النتيجة تقديرية وتوعوية وليست حكماً أمنياً نهائياً. حتى إن لم تظهر مؤشرات خطر، تحقق من المصدر الرسمي.</p></div></div>
+<div class="result hidden" id="result"<div class="report-actions">
+  <button class="report-btn" id="pdfBtn" type="button">
+    حفظ التقرير PDF ↓
+  </button>
+<div class="result-head"><div><div class="tag" data-ar="نتيجة التحليل" data-en="ANALYSIS RESULT">نتيجة التحليل</div><h3 id="resultTitle">اكتمل الفحص</h3></div><span class="badge" id="badge">غير معروف</span></div><div class="scoreline"><span data-ar="مؤشر الخطورة" data-en="Risk score">مؤشر الخطورة</span><span class="score" id="score">—</span></div><div class="bar"><span id="meter"></span></div><p class="summary" id="summary"></p><h4 data-ar="المؤشرات المكتشفة" data-en="Detected indicators">المؤشرات المكتشفة</h4><ul id="findings"></ul><div class="advice"><b data-ar="التوصية:" data-en="Recommendation:">التوصية:</b> <span id="advice"></span></div><p class="source" id="sourceLabel"></p><p class="notice" data-ar="النتيجة تقديرية وتوعوية وليست حكماً أمنياً نهائياً. حتى إن لم تظهر مؤشرات خطر، تحقق من المصدر الرسمي." data-en="This is an educational estimate, not a definitive security verdict. Verify through the official source even when no warning signs appear.">النتيجة تقديرية وتوعوية وليست حكماً أمنياً نهائياً. حتى إن لم تظهر مؤشرات خطر، تحقق من المصدر الرسمي.</p></div></div>
 <aside class="side"><h3 data-ar="وعي قبل النقر" data-en="Think before you click">وعي قبل النقر</h3><p data-ar="قد تبدو رسائل الاحتيال مقنعة. انتبه للاستعجال وطلبات البيانات الحساسة والعناوين غير المألوفة." data-en="Fraudulent messages can look convincing. Watch for urgency, sensitive-data requests, and unfamiliar addresses.">قد تبدو رسائل الاحتيال مقنعة. انتبه للاستعجال وطلبات البيانات الحساسة والعناوين غير المألوفة.</p><ul><li data-ar="تحقق من اسم النطاق." data-en="Verify the domain name.">تحقق من اسم النطاق.</li><li data-ar="لا تشارك رمز التحقق." data-en="Never share verification codes.">لا تشارك رمز التحقق.</li><li data-ar="افتح الموقع الرسمي بنفسك." data-en="Open the official site directly.">افتح الموقع الرسمي بنفسك.</li></ul></aside></div></section>
 <section><div class="section-title"><div class="tag" data-ar="كيف يعمل رصد" data-en="HOW RASD WORKS">كيف يعمل رصد</div><h2 data-ar="ثلاث خطوات نحو وعي أفضل" data-en="Three steps to better awareness">ثلاث خطوات نحو وعي أفضل</h2></div><div class="steps"><article class="step"><b>01</b><h3 data-ar="أدخل المحتوى" data-en="Enter content">أدخل المحتوى</h3><p data-ar="أدخل الرابط أو نص الرسالة المراد فحصه." data-en="Enter the URL or message you want to inspect.">أدخل الرابط أو نص الرسالة المراد فحصه.</p></article><article class="step"><b>02</b><h3 data-ar="حلّل المؤشرات" data-en="Analyze indicators">حلّل المؤشرات</h3><p data-ar="يفحص رصد المحتوى بحثاً عن أنماط شائعة مرتبطة بالتصيد والاحتيال." data-en="RASD checks for common patterns associated with phishing and fraud.">يفحص رصد المحتوى بحثاً عن أنماط شائعة مرتبطة بالتصيد والاحتيال.</p></article><article class="step"><b>03</b><h3 data-ar="افهم النتيجة" data-en="Understand results">افهم النتيجة</h3><p data-ar="راجع مستوى الخطر والمؤشرات والتوصيات قبل التصرف." data-en="Review the risk level, indicators, and recommendations before acting.">راجع مستوى الخطر والمؤشرات والتوصيات قبل التصرف.</p></article></div></section>
 </main><footer>رصد RASD AI · <span data-ar="مشروع ابتكاري للأمن والسلامة الرقمية — نسخة تجريبية" data-en="Digital safety innovation project — prototype">مشروع ابتكاري للأمن والسلامة الرقمية — نسخة تجريبية</span> · © 2026</footer>
@@ -121,4 +175,10 @@ $("input").addEventListener("input",()=>$("count").textContent=String($("input")
 $("input").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")scan()});
 setLanguage("ar");
 })();
+
+function printReport(){
+  window.print();
+}
+
+document.getElementById("pdfBtn").addEventListener("click",printReport);
 </script></body></html>

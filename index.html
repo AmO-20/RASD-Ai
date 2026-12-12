@@ -99,21 +99,59 @@ bindTap($("lang"), () => setLang(lang === "ar" ? "en" : "ar"));
 bindTap($("urlTab"), () => setMode("url"));
 bindTap($("msgTab"), () => { setMode("message"); $("input").focus({preventScroll:true}); });
 $("input").addEventListener("input", () => { $("count").textContent = $("input").value.length; });
+
 function runScan() {
-  const value = $("input").value.trim();
-  if (!value) { display({error:tr("empty")}); return; }
-  const btn = $("scan");
-  if (btn.disabled) return;
+  const input = document.getElementById("input");
+  const result = document.getElementById("result");
+  const btn = document.getElementById("scan");
+
+  if (!input || !result || !btn) {
+    alert("تعذر العثور على عناصر الفحص");
+    return;
+  }
+
+  const value = input.value.trim();
+
+  if (!value) {
+    display({ error: tr("empty") });
+    result.classList.remove("hidden");
+    return;
+  }
+
   btn.disabled = true;
-  btn.firstElementChild.textContent = lang === "ar" ? "جارٍ التحليل..." : "Analyzing...";
-  window.setTimeout(() => {
-    try { display(analyze(value)); }
-    catch (error) { display({error: lang === "ar" ? "تعذر إكمال الفحص. حاول مرة أخرى." : "Scan failed. Please try again."}); }
+
+  try {
+    btn.textContent = lang === "ar"
+      ? "جارٍ التحليل..."
+      : "Analyzing...";
+
+    const analysis = analyze(value);
+    display(analysis);
+
+    result.classList.remove("hidden");
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    result.classList.remove("hidden");
+    display({
+      error: lang === "ar"
+        ? "حدث خطأ أثناء الفحص"
+        : "An error occurred during scanning"
+    });
+
+    console.error(error);
+
+  } finally {
     btn.disabled = false;
-    btn.firstElementChild.textContent = lang === "ar" ? "حلّل الآن" : "Analyze now";
-    $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
-  }, 250);
+    btn.textContent = lang === "ar"
+      ? "حلّل الآن"
+      : "Analyze now";
+  }
 }
+
 bindTap($("scan"), runScan);
 $("input").addEventListener("keydown", event => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") runScan(); });
 setLang("ar");

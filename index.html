@@ -30,40 +30,49 @@ section{padding:28px 0 58px}.section-title{margin-bottom:18px}.section-title h2{
   cursor: pointer;
 }
 
+
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   body * {
-    visibility: hidden;
+    visibility: hidden !important;
   }
 
   #result,
   #result * {
-    visibility: visible;
+    visibility: visible !important;
   }
 
   #result {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
   }
 
-.report-actions {
-  margin: 20px 0;
-  text-align: center;
-}
-
-.report-btn {
-  background: #087f5b;
-  color: white;
-  border: none;
-  padding: 14px 24px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}  .report-actions {
+  #result .report-actions {
     display: none !important;
   }
+
+  #result * {
+    box-shadow: none !important;
+  }
+}
+
 }</style></head>
 <body>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
